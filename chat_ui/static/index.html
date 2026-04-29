@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LangGraph chat — demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="app">
+      <header class="header">
+        <div class="header-text">
+          <h1>LangGraph chat</h1>
+          <p class="tagline">
+            Same ReAct agent as <code>agent_langgraph.py</code> — with memory per
+            session. Try math; the model can use the <strong>add</strong> tool.
+          </p>
+        </div>
+        <button type="button" class="btn-ghost" id="btn-new" title="Start a new thread">
+          New chat
+        </button>
+      </header>
+
+      <main class="panel" id="thread" aria-live="polite">
+        <div class="empty" id="empty-state">
+          <span class="empty-icon">◇</span>
+          <p>Send a message to run the graph. LangSmith traces still apply if env is set.</p>
+        </div>
+      </main>
+
+      <form class="composer" id="form" autocomplete="off">
+        <label class="sr-only" for="input">Message</label>
+        <textarea
+          id="input"
+          rows="1"
+          placeholder="Ask something… (e.g. What is 17 + 25? Use the add tool.)"
+          maxlength="8000"
+        ></textarea>
+        <button type="submit" class="btn-send" id="btn-send">
+          <span class="btn-label">Send</span>
+          <span class="btn-spinner" id="spinner" hidden aria-hidden="true"></span>
+        </button>
+      </form>
+      <p class="error" id="error" role="alert" hidden></p>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
